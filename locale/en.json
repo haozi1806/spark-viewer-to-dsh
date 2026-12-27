@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Spark viewer",
+    "description": "Fetches spark.lucko.me profiler, heap, and health links and opens an interactive report in the right sidebar. Pick Spark report in the right-sidebar guide and paste a link, or let the agent call spark_report_open to open the report for the current session. The profiler view provides an overview, call tree, hot methods, a zoomable flame graph, and a Mods tab with stack usage per mod and merged stacks; heap reports show heap types and health reports show statistics windows. The bundle also registers the spark-report-viewer skill with usage guidance for the model. Reports come from spark's public content store at spark.lucko.me and stay in this Host's memory while the plugin runs. Only the configured spark host (spark.lucko.me by default) is fetched. Raw JSON summary links, non-spark links, and reports over the configured import limit are rejected. Turning the plugin off removes the sidebar tab, its cached reports, and the tool."
+  }
+}
