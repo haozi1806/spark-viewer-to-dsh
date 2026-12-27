@@ -24,9 +24,6 @@ The plugin has two halves that share one Host-side fetch/decode path:
    merged call stacks for the selected mod. Heap reports show type sizes; health
    reports show their statistics windows.
 
-Tested with <https://spark.lucko.me/lkGF2fRkGj> (Render thread, 16,261 stack
-nodes). Links that return spark's JSON metadata summary, links on other hosts,
-and payloads over the import limit are rejected with a visible reason.
 
 ## Sidebar and agent behavior
 
