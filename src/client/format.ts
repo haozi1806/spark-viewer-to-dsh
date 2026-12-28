@@ -83,6 +83,12 @@ export function shortClassName(className: string): string {
   return index === -1 ? className : className.slice(index + 1)
 }
 
+export function fileName(path: string | undefined): string {
+  if (path === undefined || path === '') return ''
+  const parts = path.split(/[\\/]/).filter(Boolean)
+  return parts[parts.length - 1] ?? path
+}
+
 export function methodTitle(node: { className: string; methodName: string; methodDesc?: string; lineNumber?: number }): string {
   const name = node.methodName || 'unknown'
   const desc = node.methodDesc ? node.methodDesc : ''
@@ -188,6 +194,9 @@ export function errorText(t: Translate, error: ViewError | null): string {
     case 'REPORT_TOO_LARGE':
       base = t('error.tooLarge')
       break
+    case 'INVALID_FILE':
+      base = t('error.invalidFile')
+      break
     case 'CACHE_LOST':
       base = t('error.cacheLost')
       break
@@ -196,7 +205,7 @@ export function errorText(t: Translate, error: ViewError | null): string {
       break
   }
   const detail = error.message?.trim() ?? ''
-  const canAddDetail = ['INVALID_URL', 'UNSUPPORTED_HOST', 'UNSUPPORTED_TYPE', 'FETCH_FAILED', 'INVALID_REPORT', 'BAD_REQUEST', 'BAD_CONFIG'].includes(error.code)
+  const canAddDetail = ['INVALID_URL', 'UNSUPPORTED_HOST', 'UNSUPPORTED_TYPE', 'FETCH_FAILED', 'INVALID_REPORT', 'INVALID_FILE', 'BAD_REQUEST', 'BAD_CONFIG'].includes(error.code)
   if (canAddDetail && detail !== '' && !base.includes(detail)) return `${base} ${detail}`
   return base
 }

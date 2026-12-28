@@ -7,6 +7,7 @@ import type { Translate } from './copy'
 import {
   aggregateMethods,
   errorText,
+  fileName,
   formatBytes,
   formatDate,
   formatDuration,
@@ -199,7 +200,7 @@ function Header({
         <span className="spk-brandText">{t('tab.title')}</span>
       </div>
       <div className="spk-headerActions">
-        {report !== null && (
+        {report !== null && report.url !== undefined && (
           <button
             type="button"
             className="spk-headerBtn"
@@ -426,7 +427,7 @@ function OverviewTab({ loaded, t }: { loaded: LoadedReport; t: Translate }) {
       <div className="spk-overviewHead">
         <div className="spk-overviewTitle">{platformLabel(metadata.platform)}</div>
         <div className="spk-overviewSub">
-          {reportTypeLabel(model.type, t)} · {loaded.reportId}
+          {reportTypeLabel(model.type, t)} · {loaded.sourceKind === 'local' && loaded.file !== undefined ? fileName(loaded.file) : loaded.reportId}
         </div>
       </div>
       <Facts items={facts} />
@@ -1917,7 +1918,15 @@ export function SparkPane({
       {reportError !== null && <ErrorBanner text={errorText(t, reportError)} t={t} onRetry={refresh} />}
       <div className="spk-reportBar">
         <span className="spk-typeBadge">{reportTypeLabel(report.report.type, t)}</span>
-        <span className="spk-reportCode" title={report.reportId}>{report.reportId}</span>
+        <span
+          className="spk-reportCode"
+          title={report.file ?? report.reportId}
+        >
+          {report.sourceKind === 'local' && report.file !== undefined ? fileName(report.file) : report.reportId}
+        </span>
+        {report.sourceKind === 'local' && (
+          <span className="spk-typeBadge">{t('report.localFile')}</span>
+        )}
         <span className="spk-reportDate">{formatDate(report.report.metadata.startTime ?? report.report.metadata.generatedTime)}</span>
       </div>
       {report.report.type === 'sampler' && report.summary.platform !== undefined && (

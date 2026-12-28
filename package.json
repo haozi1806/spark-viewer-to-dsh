@@ -2,7 +2,7 @@
   "name": "spark-viewer-to-dsh",
   "version": "0.1.0",
   "private": true,
-  "description": "View spark Minecraft profiler, heap, and health reports in the DSH right sidebar.",
+  "description": "View spark Minecraft profiler, heap, and health reports from links or local files in the DSH right sidebar.",
   "type": "module",
   "exports": {
     ".": "./index.js",

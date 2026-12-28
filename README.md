@@ -1,6 +1,7 @@
 # spark-viewer-to-dsh
 
 View [spark](https://spark.lucko.me) Minecraft profiler, heap, and health reports
+from links or local `.sparkprofile`, `.sparkheap`, and `.sparkhealth` files
 inside the DeepSeek Harness right sidebar.
 
 The plugin has two halves that share one Host-side fetch/decode path:
@@ -12,29 +13,31 @@ The plugin has two halves that share one Host-side fetch/decode path:
 ## Usage
 
 1. Open the right sidebar's tool guide and choose **Spark report**, then paste a
-   `spark.lucko.me` link. A loaded tab can also open the link form with **Open
-   link** in its header.
-2. Or give the agent a spark link and ask it to view/inspect the report. It calls
-   `spark_report_open`; the Host fetches the payload, caches it, and pushes an
-   open event to the current Session, which opens or focuses the **Spark report**
-   tab automatically. The tool returns a short summary for the model.
+   `spark.lucko.me` link or a local report path. A loaded tab can also open the
+   form with **Open** in its header.
+2. Or give the agent a spark link or local report file path and ask it to
+   view/inspect the report. It calls `spark_report_open` with `url` or `file`;
+   the Host fetches or reads the payload, caches it, and pushes an open event to
+   the current Session, which opens or focuses the **Spark report** tab
+   automatically. The tool returns a short summary for the model.
 3. The viewer shows a profile overview and top self-time methods, a thread-aware
    call tree with search and top-level expansion, sortable hot methods, an
    interactive flame graph, and a **Mods** tab with stack time per mod and
    merged call stacks for the selected mod. Heap reports show type sizes; health
    reports show their statistics windows.
 
-
 ## Sidebar and agent behavior
 
 - The tab is registered as the page type `spark-report` under the
   `@deepseek-ai/dsh-client-ui-sidebar-right` seats. It stays open per Session and
   is restored after reload by asking the Host for the Session's latest report.
-- The agent tool is `spark_report_open` with one required `url` parameter. It
-  returns `{ ok, live, reportId, type, url, summary }`; `live` reports whether
-  the open notification reached a connected Session viewer. Its rendered result
-  includes the platform, live metrics, the five highest self-time methods, and a
-  type-specific hint for what the report tab can show.
+- The agent tool is `spark_report_open` and accepts exactly one of `url` (a
+  spark link or bare report code) or `file` (a local report path). It returns
+  `{ ok, live, reportId, type, sourceKind, url | file, summary }`; `sourceKind`
+  is `remote` or `local`, and `live` reports whether the open notification
+  reached a connected Session viewer. Its rendered result includes the platform,
+  live metrics, the five highest self-time methods, and a type-specific hint for
+  what the report tab can show.
 - A delegated Agent's request follows subagent lineage to the root Session, so
   the sidebar the user is looking at receives the open request. If no viewer is
   connected, the report is cached and the tool says so instead of claiming it
@@ -70,17 +73,27 @@ Example:
 
 The Host registers the packaged `spark-report-viewer` skill as a runtime skill
 when the profile has the skill registry. Its route-independent instructions tell
-the model when to call `spark_report_open`, how to read the returned summary and
-`live` flag, what each sidebar tab offers, and how execution/lock versus
-allocation units work. The skill file also remains a normal `SKILL.md`, so it can
-be copied into a project or user skill root. The tool and sidebar still work in
-profiles without a skill registry.
+the model when to call `spark_report_open` for a link or local file, how to read
+the returned summary and `live` flag, what each sidebar tab offers, and how
+execution/lock versus allocation units work. The skill file also remains a
+normal `SKILL.md`, so it can be copied into a project or user skill root. The
+tool and sidebar still work in profiles without a skill registry.
 
 ## Data and limits
 
-- Reports are fetched only from the configured `bytebinUrl`; the Host never
-  fetches a model-supplied arbitrary URL. HTTP, credentials in links, hosts other
-  than the configured spark host, and non-payload content types are refused.
+- Remote reports are fetched only from the configured `bytebinUrl`; the Host
+  never fetches a model-supplied arbitrary URL. HTTP, credentials in links,
+  hosts other than the configured spark host, and non-payload content types are
+  refused.
+- Local report files are read by the Host process from the given path. The
+  extension selects the payload type (`.sparkprofile` sampler, `.sparkheap`
+  heap, `.sparkhealth` health); other extensions are rejected. Relative paths
+  resolve from the Session's working directory, and `file://` URLs and `~/`
+  paths are accepted. Reads use the Host process's filesystem permissions and
+  the same `maxReportBytes` limit. Local report IDs are SHA-256 content hashes
+  (`local-…`), so reopening the same content reuses its cached report. Local
+  files are never uploaded or copied; local reports have no spark URL and hide
+  the "Open original" link.
 - Decoded reports are cached in Host memory, never on disk. The cache and the
   Session's latest-report pointer disappear when the plugin unloads or the Host
   restarts. A browser reload can restore the tab from the live cache, but not
@@ -129,8 +142,8 @@ Client. `react` is the only external runtime import.
 
 ## Files
 
-- `index.js` — Host plugin: URL policy, download, LRU cache, agent tool, HTTP
-  routes, SSE open notifications.
+- `index.js` — Host plugin: URL policy, local file loading, download, LRU cache,
+  agent tool, HTTP routes, SSE open notifications.
 - `spark.js` — dependency-free decoder for spark's protobuf sampler, heap, and
   health payloads, plus the tool summary.
 - `src/client/` — native sidebar UI: entry registration, viewer components,
@@ -144,6 +157,6 @@ Client. `react` is the only external runtime import.
 
 The protobuf field numbers and report semantics follow
 [`lucko/spark`](https://github.com/lucko/spark) and its `spark-viewer` website
-(GPL-3.0). This package is an independent implementation for DeepSeek Harness;
-the included `spark-viewer-master/` directory is only a reference checkout and
-is not loaded by the plugin.
+(GPL-3.0). This package is an independent implementation for DeepSeek Harness.
+A local development reference checkout may exist as `spark-viewer-master/`; it
+is ignored by Git, is not part of the package, and is not loaded by the plugin.

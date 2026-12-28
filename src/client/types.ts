@@ -155,7 +155,9 @@ export interface ReportSummary {
 
 export interface LoadedReport {
   reportId: string
-  url: string
+  url?: string
+  file?: string
+  sourceKind: 'remote' | 'local'
   summary: ReportSummary
   report: SparkReportModel
 }

@@ -39,9 +39,12 @@ export async function apiReport(reportId: string, signal: AbortSignal): Promise<
     throw new SparkApiError('FETCH_FAILED', error instanceof Error ? error.message : undefined)
   }
   const body = await parseJson(response)
+  const sourceKind = body.sourceKind === 'local' ? 'local' as const : 'remote' as const
   return {
     reportId: typeof body.reportId === 'string' ? body.reportId : reportId,
-    url: typeof body.url === 'string' ? body.url : `https://spark.lucko.me/${reportId}`,
+    sourceKind,
+    ...(typeof body.url === 'string' ? { url: body.url } : {}),
+    ...(typeof body.file === 'string' ? { file: body.file } : {}),
     summary: body.summary as ReportSummary,
     report: body.report,
   }
@@ -64,7 +67,7 @@ export async function apiLatest(sessionId: string, signal: AbortSignal): Promise
   if (latest.cached === false) {
     throw new SparkApiError(
       'NOT_FOUND',
-      'This report is no longer in the viewer cache; paste the link again to reload it.',
+      'This report is no longer in the viewer cache; open the link or local file again to reload it.',
     )
   }
   return { reportId: latest.reportId }
@@ -73,7 +76,9 @@ export async function apiLatest(sessionId: string, signal: AbortSignal): Promise
 export interface FetchResult {
   reportId: string
   type: ReportType
-  url: string
+  sourceKind: 'remote' | 'local'
+  url?: string
+  file?: string
   summary: ReportSummary
 }
 
@@ -94,7 +99,9 @@ export async function apiFetchUrl(url: string, sessionId: string, signal: AbortS
   return {
     reportId: body.reportId,
     type: body.type,
-    url: body.url,
+    sourceKind: body.sourceKind === 'local' ? 'local' : 'remote',
+    ...(typeof body.url === 'string' ? { url: body.url } : {}),
+    ...(typeof body.file === 'string' ? { file: body.file } : {}),
     summary: body.summary,
   }
 }

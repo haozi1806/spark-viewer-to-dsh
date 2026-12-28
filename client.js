@@ -45,17 +45,17 @@ var en = {
   "tab.title": "Spark report",
   "guide.title": "Spark report",
   "guide.description": "Open a spark.lucko.me profile in this sidebar",
-  "header.openLink": "Open link",
+  "header.openLink": "Open",
   "header.closeForm": "Close",
   "header.reload": "Reload",
   "header.openOriginal": "View on spark.lucko.me",
-  "form.label": "Spark report link",
-  "form.placeholder": "https://spark.lucko.me/\u2026",
+  "form.label": "Spark link or local file",
+  "form.placeholder": "https://spark.lucko.me/\u2026 or /path/report.sparkprofile",
   "form.submit": "View report",
   "form.loading": "Fetching report\u2026",
-  "form.hint": "Paste a spark.lucko.me profiler, heap, or health report link.",
+  "form.hint": "Paste a spark.lucko.me link, or enter a local .sparkprofile / .sparkheap / .sparkhealth path. Relative paths use this session's working directory.",
   "empty.title": "View a spark report",
-  "empty.body": "Paste a spark link to fetch it and inspect the profile in this sidebar.",
+  "empty.body": "Paste a spark link or a local spark report file path to load it in this sidebar.",
   "empty.currentTitle": "No report loaded",
   "empty.currentBody": "The link has expired from the viewer cache, or no report was selected for this session. Paste the link again to reload it.",
   "tabs.overview": "Overview",
@@ -203,7 +203,7 @@ var en = {
   "health.players": "Players",
   "health.entities": "Entities",
   "error.title": "Could not load the report",
-  "error.notFound": "The report could not be loaded. It may have expired or left the viewer cache; paste the link again to reload it.",
+  "error.notFound": "The report could not be loaded. It may have expired or left the viewer cache; open the link or local file again to reload it.",
   "error.unsupportedType": "That link does not point to a spark profiler, heap, or health report.",
   "error.invalidUrl": "That is not a valid spark report link.",
   "error.unsupportedHost": "This link uses a host that is not configured for this viewer.",
@@ -211,31 +211,33 @@ var en = {
   "error.fetchFailed": "The spark content store could not be reached.",
   "error.invalidReport": "The spark report could not be decoded.",
   "error.tooLarge": "The spark report is too large to open here.",
+  "error.invalidFile": "The local spark report file could not be read.",
   "error.other": "Something went wrong while opening the report.",
-  "error.cacheLost": "This report is no longer in the viewer cache. Open the link again to reload it.",
+  "error.cacheLost": "This report is no longer in the viewer cache. Open the link or local file again to reload it.",
   "a11y.spark": "Spark report viewer",
   "a11y.expand": "Expand method",
   "a11y.collapse": "Collapse method",
   "a11y.loading": "Loading report",
   "a11y.openOriginal": "Open the original report on spark.lucko.me",
   "a11y.thread": "Profiled thread",
-  "a11y.children": "Show {count} child methods"
+  "a11y.children": "Show {count} child methods",
+  "report.localFile": "Local file"
 };
 var zh = {
   "tab.title": "Spark \u62A5\u544A",
   "guide.title": "Spark \u62A5\u544A",
   "guide.description": "\u5728\u8FD9\u4E2A\u4FA7\u8FB9\u680F\u91CC\u67E5\u770B spark.lucko.me \u62A5\u544A",
-  "header.openLink": "\u6253\u5F00\u94FE\u63A5",
+  "header.openLink": "\u6253\u5F00",
   "header.closeForm": "\u5173\u95ED",
   "header.reload": "\u91CD\u65B0\u52A0\u8F7D",
   "header.openOriginal": "\u5728 spark.lucko.me \u67E5\u770B",
-  "form.label": "Spark \u62A5\u544A\u94FE\u63A5",
-  "form.placeholder": "https://spark.lucko.me/\u2026",
+  "form.label": "Spark \u94FE\u63A5\u6216\u672C\u5730\u6587\u4EF6",
+  "form.placeholder": "https://spark.lucko.me/\u2026 \u6216 /path/report.sparkprofile",
   "form.submit": "\u67E5\u770B\u62A5\u544A",
   "form.loading": "\u6B63\u5728\u62C9\u53D6\u62A5\u544A\u2026",
-  "form.hint": "\u7C98\u8D34 spark.lucko.me \u6027\u80FD\u5206\u6790\u3001\u5806\u8F6C\u50A8\u6216\u5065\u5EB7\u62A5\u544A\u94FE\u63A5\u3002",
+  "form.hint": "\u7C98\u8D34 spark.lucko.me \u94FE\u63A5\uFF0C\u6216\u8F93\u5165\u672C\u5730 .sparkprofile / .sparkheap / .sparkhealth \u6587\u4EF6\u8DEF\u5F84\uFF1B\u76F8\u5BF9\u8DEF\u5F84\u6309\u5F53\u524D\u4F1A\u8BDD\u5DE5\u4F5C\u76EE\u5F55\u89E3\u6790\u3002",
   "empty.title": "\u67E5\u770B Spark \u62A5\u544A",
-  "empty.body": "\u7C98\u8D34 spark \u94FE\u63A5\uFF0C\u62C9\u53D6\u540E\u5C31\u80FD\u5728\u8FD9\u4E2A\u4FA7\u8FB9\u680F\u91CC\u67E5\u770B\u5206\u6790\u7ED3\u679C\u3002",
+  "empty.body": "\u7C98\u8D34 spark \u94FE\u63A5\u6216\u672C\u5730 spark \u62A5\u544A\u6587\u4EF6\u8DEF\u5F84\uFF0C\u52A0\u8F7D\u540E\u5C31\u80FD\u5728\u8FD9\u4E2A\u4FA7\u8FB9\u680F\u91CC\u67E5\u770B\u5206\u6790\u7ED3\u679C\u3002",
   "empty.currentTitle": "\u8FD8\u6CA1\u6709\u52A0\u8F7D\u62A5\u544A",
   "empty.currentBody": "\u8FD9\u4EFD\u62A5\u544A\u5DF2\u4E0D\u5728\u67E5\u770B\u7F13\u5B58\u4E2D\uFF0C\u6216\u8FD9\u4E2A\u4F1A\u8BDD\u8FD8\u6CA1\u6709\u9009\u62E9\u62A5\u544A\u3002\u8BF7\u518D\u6B21\u7C98\u8D34\u94FE\u63A5\u91CD\u65B0\u52A0\u8F7D\u3002",
   "tabs.overview": "\u6982\u89C8",
@@ -383,7 +385,7 @@ var zh = {
   "health.players": "\u73A9\u5BB6",
   "health.entities": "\u5B9E\u4F53",
   "error.title": "\u65E0\u6CD5\u52A0\u8F7D\u62A5\u544A",
-  "error.notFound": "\u65E0\u6CD5\u52A0\u8F7D\u8FD9\u4EFD\u62A5\u544A\u3002\u5B83\u53EF\u80FD\u5DF2\u7ECF\u8FC7\u671F\u6216\u4E0D\u5728\u67E5\u770B\u7F13\u5B58\u4E2D\uFF0C\u8BF7\u91CD\u65B0\u7C98\u8D34\u94FE\u63A5\u52A0\u8F7D\u3002",
+  "error.notFound": "\u65E0\u6CD5\u52A0\u8F7D\u8FD9\u4EFD\u62A5\u544A\u3002\u5B83\u53EF\u80FD\u5DF2\u7ECF\u8FC7\u671F\u6216\u4E0D\u5728\u67E5\u770B\u7F13\u5B58\u4E2D\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u94FE\u63A5\u6216\u672C\u5730\u6587\u4EF6\u52A0\u8F7D\u3002",
   "error.unsupportedType": "\u8FD9\u4E2A\u94FE\u63A5\u4E0D\u662F spark \u7684\u6027\u80FD\u5206\u6790\u3001\u5806\u8F6C\u50A8\u6216\u5065\u5EB7\u62A5\u544A\u3002",
   "error.invalidUrl": "\u8FD9\u4E0D\u662F\u6709\u6548\u7684 spark \u62A5\u544A\u94FE\u63A5\u3002",
   "error.unsupportedHost": "\u8FD9\u4E2A\u94FE\u63A5\u7684\u4E3B\u673A\u6CA1\u6709\u914D\u7F6E\u7ED9\u5F53\u524D\u67E5\u770B\u5668\u3002",
@@ -391,15 +393,17 @@ var zh = {
   "error.fetchFailed": "\u65E0\u6CD5\u8FDE\u63A5 spark \u5185\u5BB9\u5B58\u50A8\u3002",
   "error.invalidReport": "\u65E0\u6CD5\u89E3\u7801\u8FD9\u4EFD spark \u62A5\u544A\u3002",
   "error.tooLarge": "\u8FD9\u4EFD spark \u62A5\u544A\u592A\u5927\uFF0C\u65E0\u6CD5\u5728\u8FD9\u91CC\u6253\u5F00\u3002",
+  "error.invalidFile": "\u65E0\u6CD5\u8BFB\u53D6\u672C\u5730 spark \u62A5\u544A\u6587\u4EF6\u3002",
   "error.other": "\u6253\u5F00\u62A5\u544A\u65F6\u51FA\u73B0\u4E86\u95EE\u9898\u3002",
-  "error.cacheLost": "\u8FD9\u4EFD\u62A5\u544A\u5DF2\u4E0D\u5728\u67E5\u770B\u7F13\u5B58\u4E2D\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u94FE\u63A5\u52A0\u8F7D\u3002",
+  "error.cacheLost": "\u8FD9\u4EFD\u62A5\u544A\u5DF2\u4E0D\u5728\u67E5\u770B\u7F13\u5B58\u4E2D\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u94FE\u63A5\u6216\u672C\u5730\u6587\u4EF6\u52A0\u8F7D\u3002",
   "a11y.spark": "Spark \u62A5\u544A\u67E5\u770B\u5668",
   "a11y.expand": "\u5C55\u5F00\u65B9\u6CD5",
   "a11y.collapse": "\u6536\u8D77\u65B9\u6CD5",
   "a11y.loading": "\u6B63\u5728\u52A0\u8F7D\u62A5\u544A",
   "a11y.openOriginal": "\u5728 spark.lucko.me \u6253\u5F00\u539F\u62A5\u544A",
   "a11y.thread": "\u5206\u6790\u7684\u7EBF\u7A0B",
-  "a11y.children": "\u5C55\u5F00 {count} \u4E2A\u5B50\u65B9\u6CD5"
+  "a11y.children": "\u5C55\u5F00 {count} \u4E2A\u5B50\u65B9\u6CD5",
+  "report.localFile": "\u672C\u5730\u6587\u4EF6"
 };
 
 // src/client/constants.ts
@@ -448,9 +452,12 @@ async function apiReport(reportId, signal) {
     throw new SparkApiError("FETCH_FAILED", error instanceof Error ? error.message : void 0);
   }
   const body = await parseJson(response);
+  const sourceKind = body.sourceKind === "local" ? "local" : "remote";
   return {
     reportId: typeof body.reportId === "string" ? body.reportId : reportId,
-    url: typeof body.url === "string" ? body.url : `https://spark.lucko.me/${reportId}`,
+    sourceKind,
+    ...typeof body.url === "string" ? { url: body.url } : {},
+    ...typeof body.file === "string" ? { file: body.file } : {},
     summary: body.summary,
     report: body.report
   };
@@ -472,7 +479,7 @@ async function apiLatest(sessionId, signal) {
   if (latest.cached === false) {
     throw new SparkApiError(
       "NOT_FOUND",
-      "This report is no longer in the viewer cache; paste the link again to reload it."
+      "This report is no longer in the viewer cache; open the link or local file again to reload it."
     );
   }
   return { reportId: latest.reportId };
@@ -494,7 +501,9 @@ async function apiFetchUrl(url, sessionId, signal) {
   return {
     reportId: body.reportId,
     type: body.type,
-    url: body.url,
+    sourceKind: body.sourceKind === "local" ? "local" : "remote",
+    ...typeof body.url === "string" ? { url: body.url } : {},
+    ...typeof body.file === "string" ? { file: body.file } : {},
     summary: body.summary
   };
 }
@@ -723,6 +732,11 @@ function shortClassName(className) {
   const index = className.lastIndexOf(".");
   return index === -1 ? className : className.slice(index + 1);
 }
+function fileName(path) {
+  if (path === void 0 || path === "") return "";
+  const parts = path.split(/[\\/]/).filter(Boolean);
+  return parts[parts.length - 1] ?? path;
+}
 function methodTitle(node) {
   const name = node.methodName || "unknown";
   const desc = node.methodDesc ? node.methodDesc : "";
@@ -815,6 +829,9 @@ function errorText(t, error) {
     case "REPORT_TOO_LARGE":
       base = t("error.tooLarge");
       break;
+    case "INVALID_FILE":
+      base = t("error.invalidFile");
+      break;
     case "CACHE_LOST":
       base = t("error.cacheLost");
       break;
@@ -823,7 +840,7 @@ function errorText(t, error) {
       break;
   }
   const detail = error.message?.trim() ?? "";
-  const canAddDetail = ["INVALID_URL", "UNSUPPORTED_HOST", "UNSUPPORTED_TYPE", "FETCH_FAILED", "INVALID_REPORT", "BAD_REQUEST", "BAD_CONFIG"].includes(error.code);
+  const canAddDetail = ["INVALID_URL", "UNSUPPORTED_HOST", "UNSUPPORTED_TYPE", "FETCH_FAILED", "INVALID_REPORT", "INVALID_FILE", "BAD_REQUEST", "BAD_CONFIG"].includes(error.code);
   if (canAddDetail && detail !== "" && !base.includes(detail)) return `${base} ${detail}`;
   return base;
 }
@@ -911,7 +928,7 @@ function Header({
   onToggleForm,
   onReload
 }) {
-  return /* @__PURE__ */ React.createElement("header", { className: "spk-header" }, /* @__PURE__ */ React.createElement("div", { className: "spk-brand" }, /* @__PURE__ */ React.createElement("span", { className: "spk-brandMark" }, /* @__PURE__ */ React.createElement(SparkMark, { size: 18 })), /* @__PURE__ */ React.createElement("span", { className: "spk-brandText" }, t("tab.title"))), /* @__PURE__ */ React.createElement("div", { className: "spk-headerActions" }, report !== null && /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("header", { className: "spk-header" }, /* @__PURE__ */ React.createElement("div", { className: "spk-brand" }, /* @__PURE__ */ React.createElement("span", { className: "spk-brandMark" }, /* @__PURE__ */ React.createElement(SparkMark, { size: 18 })), /* @__PURE__ */ React.createElement("span", { className: "spk-brandText" }, t("tab.title"))), /* @__PURE__ */ React.createElement("div", { className: "spk-headerActions" }, report !== null && report.url !== void 0 && /* @__PURE__ */ React.createElement(
     "button",
     {
       type: "button",
@@ -1042,7 +1059,7 @@ function OverviewTab({ loaded, t }) {
   } else {
     facts.push({ label: t("overview.windows"), value: String(loaded.summary.windowCount ?? model.timeWindowStatistics?.length ?? 0) });
   }
-  return /* @__PURE__ */ React.createElement("div", { className: "spk-overview" }, /* @__PURE__ */ React.createElement("div", { className: "spk-overviewHead" }, /* @__PURE__ */ React.createElement("div", { className: "spk-overviewTitle" }, platformLabel(metadata.platform)), /* @__PURE__ */ React.createElement("div", { className: "spk-overviewSub" }, reportTypeLabel(model.type, t), " \xB7 ", loaded.reportId)), /* @__PURE__ */ React.createElement(Facts, { items: facts }), /* @__PURE__ */ React.createElement("div", { className: "spk-statsGrid" }, tps !== void 0 && /* @__PURE__ */ React.createElement(
+  return /* @__PURE__ */ React.createElement("div", { className: "spk-overview" }, /* @__PURE__ */ React.createElement("div", { className: "spk-overviewHead" }, /* @__PURE__ */ React.createElement("div", { className: "spk-overviewTitle" }, platformLabel(metadata.platform)), /* @__PURE__ */ React.createElement("div", { className: "spk-overviewSub" }, reportTypeLabel(model.type, t), " \xB7 ", loaded.sourceKind === "local" && loaded.file !== void 0 ? fileName(loaded.file) : loaded.reportId)), /* @__PURE__ */ React.createElement(Facts, { items: facts }), /* @__PURE__ */ React.createElement("div", { className: "spk-statsGrid" }, tps !== void 0 && /* @__PURE__ */ React.createElement(
     StatCard,
     {
       label: t("overview.tps"),
@@ -2073,7 +2090,14 @@ function SparkPane({
       error: formError,
       autoFocus: true
     }
-  )), reportError !== null && /* @__PURE__ */ React.createElement(ErrorBanner, { text: errorText(t, reportError), t, onRetry: refresh }), /* @__PURE__ */ React.createElement("div", { className: "spk-reportBar" }, /* @__PURE__ */ React.createElement("span", { className: "spk-typeBadge" }, reportTypeLabel(report.report.type, t)), /* @__PURE__ */ React.createElement("span", { className: "spk-reportCode", title: report.reportId }, report.reportId), /* @__PURE__ */ React.createElement("span", { className: "spk-reportDate" }, formatDate(report.report.metadata.startTime ?? report.report.metadata.generatedTime))), report.report.type === "sampler" && report.summary.platform !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "spk-platformLine", title: platformLabel(report.report.metadata.platform) }, platformLabel(report.report.metadata.platform), report.report.metadata.user?.name ? /* @__PURE__ */ React.createElement("span", null, " \xB7 ", report.report.metadata.user.name) : null), /* @__PURE__ */ React.createElement("div", { className: "spk-tabList", role: "group", "aria-label": t("a11y.spark") }, tabs.map((tab) => /* @__PURE__ */ React.createElement(
+  )), reportError !== null && /* @__PURE__ */ React.createElement(ErrorBanner, { text: errorText(t, reportError), t, onRetry: refresh }), /* @__PURE__ */ React.createElement("div", { className: "spk-reportBar" }, /* @__PURE__ */ React.createElement("span", { className: "spk-typeBadge" }, reportTypeLabel(report.report.type, t)), /* @__PURE__ */ React.createElement(
+    "span",
+    {
+      className: "spk-reportCode",
+      title: report.file ?? report.reportId
+    },
+    report.sourceKind === "local" && report.file !== void 0 ? fileName(report.file) : report.reportId
+  ), report.sourceKind === "local" && /* @__PURE__ */ React.createElement("span", { className: "spk-typeBadge" }, t("report.localFile")), /* @__PURE__ */ React.createElement("span", { className: "spk-reportDate" }, formatDate(report.report.metadata.startTime ?? report.report.metadata.generatedTime))), report.report.type === "sampler" && report.summary.platform !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "spk-platformLine", title: platformLabel(report.report.metadata.platform) }, platformLabel(report.report.metadata.platform), report.report.metadata.user?.name ? /* @__PURE__ */ React.createElement("span", null, " \xB7 ", report.report.metadata.user.name) : null), /* @__PURE__ */ React.createElement("div", { className: "spk-tabList", role: "group", "aria-label": t("a11y.spark") }, tabs.map((tab) => /* @__PURE__ */ React.createElement(
     "button",
     {
       key: tab.id,
